@@ -36,13 +36,13 @@
 
 ไม่ต้องติดตั้ง Python หรือโปรแกรมอื่นเพิ่ม
 
-รุ่น 1.0.0 มีเฉพาะ Windows ส่วนรุ่นสำหรับ macOS และ Linux ยังไม่เผยแพร่ ไฟล์ดาวน์โหลดจะลงท้ายด้วยชื่อระบบปฏิบัติการเสมอ เช่น `-Windows`
+ไฟล์ดาวน์โหลดลงท้ายด้วยชื่อระบบปฏิบัติการเสมอ เช่น `-Windows` ส่วน Linux ยังไม่มีไฟล์แยก แต่เปิดจากไฟล์เดียวกันได้ด้วย [`start.sh`](#เปิดผ่านเว็บเบราว์เซอร์)
 
 ## การติดตั้ง
 
-1. เปิดหน้า [**Releases**](https://github.com/inexglobal/techbot-ide/releases/latest) แล้วดาวน์โหลดไฟล์ **`TechBOT-IDE-1.0.0-Windows.zip`** ที่หัวข้อ **Assets**
+1. เปิดหน้า [**Releases**](https://github.com/inexglobal/techbot-ide/releases/latest) แล้วดาวน์โหลดไฟล์ **`TechBOT-IDE-1.0.2-Windows.zip`** ที่หัวข้อ **Assets**
 2. คลิกขวาที่ไฟล์ zip เลือก **Extract All…** (แยกข้อมูลทั้งหมด) แล้วเลือกที่เก็บ เช่น `C:\`
-3. เปิดโฟลเดอร์ **TechBOT-IDE** แล้วดับเบิลคลิก **`TechBOT IDE.exe`**
+3. เปิดโฟลเดอร์ **TechBOT-IDE** แล้วดับเบิลคลิก **`TechBOT-IDE.exe`**
 
 > [!IMPORTANT]
 > ต้องแตกไฟล์ zip ทั้งหมดก่อนเปิดโปรแกรม และปุ่ม **Code > Download ZIP** ของหน้านี้ไม่มีตัวโปรแกรม ให้ดาวน์โหลดจากหน้า **Releases** เท่านั้น
@@ -58,10 +58,23 @@
 เปิด PowerShell ในโฟลเดอร์ที่ดาวน์โหลด พิมพ์คำสั่งต่อไปนี้ แล้วเทียบผลกับไฟล์ `SHA256.txt` ในหน้า Releases
 
 ```powershell
-Get-FileHash .\TechBOT-IDE-1.0.0-Windows.zip -Algorithm SHA256
+Get-FileHash .\TechBOT-IDE-1.0.2-Windows.zip -Algorithm SHA256
 ```
 
 </details>
+
+### เปิดผ่านเว็บเบราว์เซอร์
+
+ใช้เมื่อเปิดไฟล์ `.exe` ไม่ได้ หรือใช้ Linux โปรแกรมจะเปิดใน Chrome หรือ Edge และใช้งานได้เหมือนกัน
+
+| ระบบ | วิธีเปิด |
+|---|---|
+| Windows | ดับเบิลคลิก **`start.bat`** ในโฟลเดอร์ **TechBOT-IDE** |
+| Linux | เปิด Terminal ในโฟลเดอร์ **TechBOT-IDE** แล้วพิมพ์ `bash start.sh` |
+
+- ต้องไม่ปิดหน้าต่างสีดำหรือ Terminal ระหว่างใช้งาน
+- `start.sh` ต้องต่ออินเทอร์เน็ตในครั้งแรก เพื่อดาวน์โหลด Python และ package ทดสอบกับ Ubuntu 22.04 และ 24.04 แล้ว ส่วน macOS ยังไม่ได้ทดสอบ
+- การใช้สาย USB บน Ubuntu ให้พิมพ์ `sudo usermod -aG dialout,video $USER` แล้วออกจากระบบและเข้าใหม่
 
 ## เริ่มใช้งาน
 
@@ -97,19 +110,24 @@ Get-FileHash .\TechBOT-IDE-1.0.0-Windows.zip -Algorithm SHA256
 |---|---|
 | เปิดแล้วแจ้งว่าไม่พบไฟล์ | แตกไฟล์ zip ให้ครบก่อน แล้วเปิดจากโฟลเดอร์ที่แตกไว้ |
 | แตกไฟล์แล้วแจ้งว่าชื่อยาวเกินไป | แตกไฟล์ไว้ที่ `C:\` |
+| เปิดไฟล์ `.exe` ไม่ได้ | เปิดด้วย `start.bat` |
 | เปิดได้แต่ไม่พบหุ่นยนต์ | ตรวจว่าอยู่ใน WiFi เดียวกัน อนุญาตในไฟร์วอลล์ และ Domain ID ตรงกัน |
 | ไม่พบพอร์ต USB | เปลี่ยนเป็นสาย USB แบบที่ส่งข้อมูลได้ |
 
 หากยังแก้ไม่ได้ ให้แจ้งที่หน้า [Issues](https://github.com/inexglobal/techbot-ide/issues) พร้อมระบุรุ่นของโปรแกรม ขั้นตอนที่ทำ และภาพหน้าจอ **โดยไม่ใส่รหัส WiFi**
 
+## โปรแกรมของผู้อื่นที่ใช้
+
+การติดตั้งเฟิร์มแวร์ผ่านสาย USB ใช้ [esptool](https://github.com/espressif/esptool) ของ Espressif (GPL-2.0-or-later) ซึ่งทำงานแยกเป็นอีกโปรแกรมหนึ่ง source code และสัญญาอนุญาตอยู่ในไฟล์ zip รายละเอียดอยู่ใน `THIRD-PARTY.txt`
+
 ## English
 
 TechBOT IDE drives a LiDAR robot, builds maps, and runs Python programs, on 64-bit Windows 10 or 11. It also has a simulator, so no robot is needed to try it.
 
-1. Download `TechBOT-IDE-1.0.0-Windows.zip` from [Releases](https://github.com/inexglobal/techbot-ide/releases/latest).
+1. Download `TechBOT-IDE-1.0.2-Windows.zip` from [Releases](https://github.com/inexglobal/techbot-ide/releases/latest).
 2. Extract the whole zip, for example to `C:\`.
-3. Open `TechBOT IDE.exe` in the folder **TechBOT-IDE**, then choose **English** at the top right.
+3. Open `TechBOT-IDE.exe` in the folder **TechBOT-IDE**, then choose **English** at the top right.
 
-Version 1.0.0 is for Windows only; macOS and Linux are not released yet.
+To use it in the web browser instead, open `start.bat` on Windows, or run `bash start.sh` on Linux (tested on Ubuntu 22.04 and 24.04; it needs the internet the first time). macOS is not tested.
 
 This version is not code-signed, so Windows may show *Windows protected your PC*. If you downloaded it from this page, choose **More info > Run anyway**.
