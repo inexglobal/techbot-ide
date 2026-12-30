@@ -40,7 +40,7 @@
 
 ## การติดตั้ง
 
-1. เปิดหน้า [**Releases**](https://github.com/inexglobal/techbot-ide/releases/latest) แล้วดาวน์โหลดไฟล์ **`TechBOT-IDE-1.0.2-Windows.zip`** ที่หัวข้อ **Assets**
+1. เปิดหน้า [**Releases**](https://github.com/inexglobal/techbot-ide/releases/latest) แล้วดาวน์โหลดไฟล์ **`TechBOT-IDE-v1.x.x-Windows.zip`** ที่หัวข้อ **Assets**
 2. คลิกขวาที่ไฟล์ zip เลือก **Extract All…** (แยกข้อมูลทั้งหมด) แล้วเลือกที่เก็บ เช่น `C:\`
 3. เปิดโฟลเดอร์ **TechBOT-IDE** แล้วดับเบิลคลิก **`TechBOT-IDE.exe`**
 
@@ -58,7 +58,7 @@
 เปิด PowerShell ในโฟลเดอร์ที่ดาวน์โหลด พิมพ์คำสั่งต่อไปนี้ แล้วเทียบผลกับไฟล์ `SHA256.txt` ในหน้า Releases
 
 ```powershell
-Get-FileHash .\TechBOT-IDE-1.0.2-Windows.zip -Algorithm SHA256
+Get-FileHash .\TechBOT-IDE-v*-Windows.zip -Algorithm SHA256
 ```
 
 </details>
@@ -124,7 +124,7 @@ Get-FileHash .\TechBOT-IDE-1.0.2-Windows.zip -Algorithm SHA256
 
 TechBOT IDE drives a LiDAR robot, builds maps, and runs Python programs, on 64-bit Windows 10 or 11. It also has a simulator, so no robot is needed to try it.
 
-1. Download `TechBOT-IDE-1.0.2-Windows.zip` from [Releases](https://github.com/inexglobal/techbot-ide/releases/latest).
+1. Download `TechBOT-IDE-v1.x.x-Windows.zip` from [Releases](https://github.com/inexglobal/techbot-ide/releases/latest).
 2. Extract the whole zip, for example to `C:\`.
 3. Open `TechBOT-IDE.exe` in the folder **TechBOT-IDE**, then choose **English** at the top right.
 
